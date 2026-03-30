@@ -3,43 +3,43 @@
    ============================================ */
 
 :root {
-    /* Gemini CLI Colors - Cyan to Pink Gradient */
-    --color-cyan: #5FB3F5;
-    --color-blue: #7B9EE8;
-    --color-purple: #9B7FDB;
-    --color-magenta: #B665CE;
-    --color-pink: #E75AB3;
-    --color-hot-pink: #ff5f87;
+    /* Atari Terminal Green Colors */
+    --color-cyan: #00ff00;
+    --color-blue: #00dd00;
+    --color-purple: #00cc00;
+    --color-magenta: #00aa00;
+    --color-pink: #00ff00;
+    --color-hot-pink: #00ff00;
 
-    --color-primary: #E75AB3;
-    --color-primary-dark: #B665CE;
-    --color-secondary: #5FB3F5;
-    --color-secondary-dark: #7B9EE8;
-    --color-accent: #9B7FDB;
+    --color-primary: #00ff00;
+    --color-primary-dark: #00cc00;
+    --color-secondary: #00dd00;
+    --color-secondary-dark: #00aa00;
+    --color-accent: #00cc00;
 
-    --color-bg: #1e1e2e;
-    --color-bg-secondary: #252535;
-    --color-bg-tertiary: #2d2d3d;
-    --color-surface: #252535;
-    --color-border: #E75AB3;
+    --color-bg: #0a0a0a;
+    --color-bg-secondary: #111111;
+    --color-bg-tertiary: #1a1a1a;
+    --color-surface: #111111;
+    --color-border: #00ff00;
 
-    --color-text: #E75AB3;
-    --color-text-secondary: #B665CE;
-    --color-text-muted: #7B9EE8;
+    --color-text: #00ff00;
+    --color-text-secondary: #00dd00;
+    --color-text-muted: #00aa00;
 
-    --color-athlete: #5FB3F5;
-    --color-masters: #9B7FDB;
-    --color-weightlifting: #E75AB3;
+    --color-athlete: #00ff00;
+    --color-masters: #00dd00;
+    --color-weightlifting: #00cc00;
 
-    --color-success: #5FB3F5;
-    --color-danger: #ff5f87;
-    --color-warning: #E75AB3;
+    --color-success: #00ff00;
+    --color-danger: #ff0000;
+    --color-warning: #ffff00;
 
     /* Retro Shadows - Blocky pixelated look */
-    --shadow-sm: 3px 3px 0 rgba(231, 90, 179, 0.3);
-    --shadow-md: 4px 4px 0 rgba(231, 90, 179, 0.4);
-    --shadow-lg: 6px 6px 0 rgba(231, 90, 179, 0.5);
-    --shadow-xl: 8px 8px 0 rgba(231, 90, 179, 0.6);
+    --shadow-sm: 3px 3px 0 rgba(0, 255, 0, 0.3);
+    --shadow-md: 4px 4px 0 rgba(0, 255, 0, 0.4);
+    --shadow-lg: 6px 6px 0 rgba(0, 255, 0, 0.5);
+    --shadow-xl: 8px 8px 0 rgba(0, 255, 0, 0.6);
 
     /* Spacing */
     --spacing-xs: 0.25rem;
@@ -76,9 +76,9 @@ body.dark-mode {
     --color-primary: #5FB3F5;
     --color-primary-dark: #7B9EE8;
 
-    --shadow-sm: 3px 3px 0 rgba(95, 179, 245, 0.3);
-    --shadow-md: 4px 4px 0 rgba(95, 179, 245, 0.4);
-    --shadow-lg: 6px 6px 0 rgba(95, 179, 245, 0.5);
+    --shadow-sm: 3px 3px 0 rgba(0, 255, 0, 0.3);
+    --shadow-md: 4px 4px 0 rgba(0, 255, 0, 0.4);
+    --shadow-lg: 6px 6px 0 rgba(0, 255, 0, 0.5);
     --shadow-xl: 8px 8px 0 rgba(95, 179, 245, 0.6);
 }
 
@@ -204,7 +204,7 @@ a:hover {
     background-clip: text;
     letter-spacing: 3px;
     animation: gradientShift 3s ease infinite;
-    filter: drop-shadow(3px 3px 0 rgba(231, 90, 179, 0.5));
+    filter: drop-shadow(3px 3px 0 rgba(0, 255, 0, 0.5));
 }
 
 @keyframes gradientShift {
@@ -267,7 +267,7 @@ button {
     padding: var(--spacing-sm) var(--spacing-lg);
     border: 3px solid var(--color-primary);
     font-weight: 700;
-    box-shadow: 4px 4px 0 var(--color-primary), 0 0 20px rgba(231, 90, 179, 0.4);
+    box-shadow: 4px 4px 0 var(--color-primary), 0 0 20px rgba(0, 255, 0, 0.4);
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-sm);
@@ -277,13 +277,13 @@ button {
 .btn-primary:hover {
     background: var(--color-primary);
     color: var(--color-bg);
-    box-shadow: 6px 6px 0 var(--color-primary-dark), 0 0 30px rgba(231, 90, 179, 0.6);
+    box-shadow: 6px 6px 0 var(--color-primary-dark), 0 0 30px rgba(0, 255, 0, 0.6);
     transform: translate(-2px, -2px);
 }
 
 .btn-primary:active {
     transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--color-primary), 0 0 15px rgba(231, 90, 179, 0.5);
+    box-shadow: 2px 2px 0 var(--color-primary), 0 0 15px rgba(0, 255, 0, 0.5);
 }
 
 .btn-secondary {
@@ -464,21 +464,21 @@ button {
     background: var(--color-bg);
     color: var(--color-athlete);
     border: 2px solid var(--color-athlete);
-    box-shadow: 0 0 10px rgba(95, 179, 245, 0.3);
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
 }
 
 .workout-program.masters {
     background: var(--color-bg);
     color: var(--color-masters);
     border: 2px solid var(--color-masters);
-    box-shadow: 0 0 10px rgba(155, 127, 219, 0.3);
+    box-shadow: 0 0 10px rgba(0, 221, 0, 0.3);
 }
 
 .workout-program.athlete_weightlifting {
     background: var(--color-bg);
     color: var(--color-weightlifting);
     border: 2px solid var(--color-weightlifting);
-    box-shadow: 0 0 10px rgba(231, 90, 179, 0.3);
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
 }
 
 .workout-content {
@@ -1222,20 +1222,20 @@ button {
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
-    box-shadow: 0 0 15px rgba(95, 179, 245, 0.3);
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
 }
 
 .timer-control-btn:hover {
     background: var(--color-cyan);
     color: var(--color-bg);
-    box-shadow: 0 0 25px rgba(95, 179, 245, 0.5);
+    box-shadow: 0 0 25px rgba(0, 255, 0, 0.5);
 }
 
 .timer-control-btn.active {
     background: var(--color-primary);
     color: var(--color-bg);
     border-color: var(--color-primary);
-    box-shadow: 0 0 25px rgba(231, 90, 179, 0.5);
+    box-shadow: 0 0 25px rgba(0, 255, 0, 0.5);
 }
 
 .timer-selector {
@@ -1267,7 +1267,7 @@ button {
     background: var(--color-primary);
     color: var(--color-bg);
     border-color: var(--color-primary);
-    box-shadow: 0 0 20px rgba(231, 90, 179, 0.5);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
 }
 
 .timer-container {
@@ -1290,7 +1290,7 @@ button {
     background: linear-gradient(90deg, transparent, var(--color-bg-tertiary), transparent);
     border-top: 2px solid var(--color-primary);
     border-bottom: 2px solid var(--color-primary);
-    text-shadow: 0 0 10px rgba(231, 90, 179, 0.5);
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
     letter-spacing: 2px;
     animation: quotePulse 3s ease-in-out infinite;
 }
@@ -1322,7 +1322,7 @@ button {
     background: var(--color-purple);
     color: var(--color-bg);
     border-color: var(--color-purple);
-    box-shadow: 0 0 15px rgba(155, 127, 219, 0.5);
+    box-shadow: 0 0 15px rgba(0, 221, 0, 0.5);
 }
 
 /* Progress Circle */
@@ -1394,7 +1394,7 @@ button {
     border: 4px solid var(--color-border);
     box-shadow:
         0 0 0 8px var(--color-bg-tertiary),
-        0 0 30px rgba(231, 90, 179, 0.4),
+        0 0 30px rgba(0, 255, 0, 0.4),
         inset 0 2px 10px rgba(0, 0, 0, 0.5);
     padding: var(--spacing-xl);
 }
@@ -1476,7 +1476,7 @@ button {
     letter-spacing: 1px;
     box-shadow:
         0 4px 0 #2a2a3a,
-        0 0 15px rgba(95, 179, 245, 0.3);
+        0 0 15px rgba(0, 255, 0, 0.3);
     transition: all 0.1s linear;
 }
 
@@ -1484,7 +1484,7 @@ button {
     background: linear-gradient(180deg, #5a5a6a 0%, #4a4a5a 100%);
     box-shadow:
         0 4px 0 #2a2a3a,
-        0 0 25px rgba(95, 179, 245, 0.5);
+        0 0 25px rgba(0, 255, 0, 0.5);
     transform: translateY(-1px);
 }
 
@@ -1492,7 +1492,7 @@ button {
     transform: translateY(2px);
     box-shadow:
         0 2px 0 #2a2a3a,
-        0 0 15px rgba(95, 179, 245, 0.3);
+        0 0 15px rgba(0, 255, 0, 0.3);
 }
 
 .casio-laps {
@@ -1603,7 +1603,7 @@ button {
 .casio-input:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 15px rgba(231, 90, 179, 0.4);
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
 }
 
 /* EMOM specific styles */
@@ -1706,15 +1706,15 @@ button {
 }
 
 .screen-flash.work {
-    background: rgba(231, 90, 179, 0.3);
+    background: rgba(0, 255, 0, 0.3);
 }
 
 .screen-flash.rest {
-    background: rgba(95, 179, 245, 0.3);
+    background: rgba(0, 255, 0, 0.3);
 }
 
 .screen-flash.complete {
-    background: radial-gradient(circle, rgba(231, 90, 179, 0.5), transparent);
+    background: radial-gradient(circle, rgba(0, 255, 0, 0.5), transparent);
 }
 
 @keyframes flash {
