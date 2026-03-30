@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse 1,813 CrossFit workouts from 2015-2019. Athlete, Masters, and Weightlifting programs.">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="WOD Archive">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="theme-color" content="#00ff00">
+
+    <title>WOD Archive - 1,813 Workouts</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">WOD Archive</h1>
+                <div class="header-actions">
+                    <button class="btn-icon" id="darkModeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+                        <span class="icon">☀</span>
+                    </button>
+                    <button class="btn-primary" id="randomWorkoutBtn">
+                        <span class="icon">🎲</span> Random Workout
+                    </button>
+                </div>
+            </div>
+            <div class="header-stats">
+                <span class="stat">
+                    <strong id="totalWorkouts">1,813</strong> Workouts
+                </span>
+                <span class="stat-divider">•</span>
+                <span class="stat">
+                    <strong>2015-2019</strong>
+                </span>
+                <span class="stat-divider">•</span>
+                <span class="stat">
+                    <strong id="favoriteCount">0</strong> Favorites
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section - Today's Workout -->
+    <section class="hero" id="heroSection">
+        <div class="container">
+            <div class="hero-header">
+                <h2>Today's Workout</h2>
+                <div class="program-filters">
+                    <button class="program-pill active" data-program="all">All</button>
+                    <button class="program-pill" data-program="athlete_program">Athlete</button>
+                    <button class="program-pill" data-program="masters">Masters</button>
+                    <button class="program-pill" data-program="athlete_weightlifting">Weightlifting</button>
+                </div>
+            </div>
+
+            <div class="workout-card-large" id="todaysWorkout">
+                <div class="workout-skeleton">
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line short"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Tab Navigation -->
+            <nav class="tabs">
+                <button class="tab active" data-tab="browse">
+                    <span class="icon">📋</span> Browse
+                </button>
+                <button class="tab" data-tab="search">
+                    <span class="icon">🔍</span> Search
+                </button>
+                <button class="tab" data-tab="favorites">
+                    <span class="icon">⭐</span> Favorites
+                </button>
+                <button class="tab" data-tab="calendar">
+                    <span class="icon">📅</span> Calendar
+                </button>
+                <button class="tab" data-tab="timers">
+                    <span class="icon">⏱</span> Timers
+                </button>
+            </nav>
+
+            <!-- Tab Content -->
+            <div class="tab-content active" id="browseTab">
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="programFilter">Program:</label>
+                        <select id="programFilter" class="select">
+                            <option value="all">All Programs</option>
+                            <option value="athlete_program">Athlete Program</option>
+                            <option value="masters">Masters</option>
+                            <option value="athlete_weightlifting">Weightlifting</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="yearFilter">Year:</label>
+                        <select id="yearFilter" class="select">
+                            <option value="all">All Years</option>
+                            <option value="2015">2015</option>
+                            <option value="2016">2016</option>
+                            <option value="2017">2017</option>
+                            <option value="2018">2018</option>
+                            <option value="2019">2019</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="sortOrder">Sort:</label>
+                        <select id="sortOrder" class="select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="results-header">
+                    <p class="results-count" id="resultsCount">Loading workouts...</p>
+                </div>
+
+                <div class="workout-list" id="workoutList">
+                    <!-- Workout cards will be inserted here -->
+                </div>
+
+                <div class="load-more-container" id="loadMoreContainer">
+                    <button class="btn-secondary" id="loadMoreBtn">Load More</button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="searchTab">
+                <div class="search-container">
+                    <div class="search-box">
+                        <span class="icon">🔍</span>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            class="search-input"
+                            placeholder="Search workouts... (e.g., 'snatch', 'run', 'amrap')"
+                            autocomplete="off"
+                        >
+                        <button class="btn-clear" id="clearSearch" aria-label="Clear search">×</button>
+                    </div>
+
+                    <div class="quick-filters">
+                        <span class="quick-filter-label">Quick filters:</span>
+                        <button class="quick-filter-btn" data-search="snatch">Snatch</button>
+                        <button class="quick-filter-btn" data-search="clean">Clean</button>
+                        <button class="quick-filter-btn" data-search="squat">Squat</button>
+                        <button class="quick-filter-btn" data-search="run">Run</button>
+                        <button class="quick-filter-btn" data-search="amrap">AMRAP</button>
+                        <button class="quick-filter-btn" data-search="emom">EMOM</button>
+                    </div>
+                </div>
+
+                <div class="results-header">
+                    <p class="results-count" id="searchResultsCount">Enter a search term to find workouts</p>
+                </div>
+
+                <div class="workout-list" id="searchResults">
+                    <!-- Search results will be inserted here -->
+                </div>
+            </div>
+
+            <div class="tab-content" id="favoritesTab">
+                <div class="results-header">
+                    <p class="results-count" id="favoritesCount">No favorites yet</p>
+                    <button class="btn-secondary" id="exportFavorites" style="display: none;">
+                        <span class="icon">📥</span> Export Favorites
+                    </button>
+                </div>
+
+                <div class="workout-list" id="favoritesList">
+                    <div class="empty-state">
+                        <span class="empty-icon">⭐</span>
+                        <h3>No Favorites Yet</h3>
+                        <p>Click the star icon on any workout to save it to your favorites</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="calendarTab">
+                <div class="calendar-controls">
+                    <button class="btn-icon" id="prevMonth" aria-label="Previous month">‹</button>
+                    <h3 class="calendar-title" id="calendarTitle">Loading...</h3>
+                    <button class="btn-icon" id="nextMonth" aria-label="Next month">›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be inserted here -->
+                </div>
+
+                <div class="calendar-legend">
+                    <span class="legend-item">
+                        <span class="legend-dot athlete-dot"></span> Athlete
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-dot masters-dot"></span> Masters
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-dot weightlifting-dot"></span> Weightlifting
+                    </span>
+                </div>
+            </div>
+
+            <div class="tab-content" id="timersTab">
+                <div class="timer-header-controls">
+                    <button class="timer-control-btn" id="fullscreenBtn" title="Fullscreen Mode">
+                        <span class="icon">⛶</span> FULLSCREEN
+                    </button>
+                    <button class="timer-control-btn" id="soundToggle" title="Toggle Sound">
+                        <span class="icon">🔊</span> SOUND ON
+                    </button>
+                </div>
+
+                <div class="timer-selector">
+                    <button class="timer-mode-btn active" data-timer="stopwatch">
+                        <span class="icon">⏱</span> Stopwatch
+                    </button>
+                    <button class="timer-mode-btn" data-timer="tabata">
+                        <span class="icon">🔥</span> Tabata
+                    </button>
+                    <button class="timer-mode-btn" data-timer="emom">
+                        <span class="icon">⚡</span> EMOM
+                    </button>
+                    <button class="timer-mode-btn" data-timer="amrap">
+                        <span class="icon">🏃</span> AMRAP
+                    </button>
+                    <button class="timer-mode-btn" data-timer="fortime">
+                        <span class="icon">⏲</span> For Time
+                    </button>
+                </div>
+
+                <!-- Stopwatch Timer -->
+                <div class="timer-container active" id="stopwatchTimer">
+                    <div class="motivational-quote" id="stopwatchQuote">
+                        "THE ONLY BAD WORKOUT IS THE ONE THAT DIDN'T HAPPEN"
+                    </div>
+                    <div class="casio-watch">
+                        <div class="casio-screen">
+                            <div class="casio-label">STOPWATCH</div>
+                            <div class="casio-display" id="stopwatchDisplay">00:00:00</div>
+                            <div class="casio-millis" id="stopwatchMillis">.00</div>
+                        </div>
+                        <div class="casio-buttons">
+                            <button class="casio-btn" id="stopwatchStart">START</button>
+                            <button class="casio-btn" id="stopwatchStop">STOP</button>
+                            <button class="casio-btn" id="stopwatchReset">RESET</button>
+                            <button class="casio-btn" id="stopwatchLap">LAP</button>
+                        </div>
+                        <div class="casio-laps" id="stopwatchLaps"></div>
+                    </div>
+                </div>
+
+                <!-- Tabata Timer -->
+                <div class="timer-container" id="tabataTimer">
+                    <div class="motivational-quote" id="tabataQuote">
+                        "PAIN IS TEMPORARY, GLORY IS FOREVER"
+                    </div>
+
+                    <div class="timer-presets">
+                        <button class="preset-btn" data-preset="classic">Classic (20/10 x8)</button>
+                        <button class="preset-btn" data-preset="hard">Hard (40/20 x8)</button>
+                        <button class="preset-btn" data-preset="short">Quick (30/15 x4)</button>
+                    </div>
+
+                    <div class="casio-watch">
+                        <div class="progress-circle" id="tabataProgress">
+                            <svg width="200" height="200">
+                                <circle cx="100" cy="100" r="90" class="progress-bg"></circle>
+                                <circle cx="100" cy="100" r="90" class="progress-bar" id="tabataProgressBar"></circle>
+                            </svg>
+                            <div class="progress-time" id="tabataProgressTime">00:20</div>
+                        </div>
+
+                        <div class="casio-screen">
+                            <div class="casio-label">TABATA TIMER</div>
+                            <div class="tabata-status" id="tabataStatus">GET READY</div>
+                            <div class="casio-display tabata-display" id="tabataDisplay">00:20</div>
+                            <div class="tabata-round">ROUND <span id="tabataRound">1</span> / <span id="tabataRoundTotal">8</span></div>
+                        </div>
+
+                        <div class="tabata-config">
+                            <div class="config-group">
+                                <label>Work Time (seconds)</label>
+                                <input type="number" id="tabataWork" value="20" min="1" max="999" class="casio-input">
+                            </div>
+                            <div class="config-group">
+                                <label>Rest Time (seconds)</label>
+                                <input type="number" id="tabataRest" value="10" min="1" max="999" class="casio-input">
+                            </div>
+                            <div class="config-group">
+                                <label>Rounds</label>
+                                <input type="number" id="tabataRounds" value="8" min="1" max="99" class="casio-input">
+                            </div>
+                        </div>
+
+                        <div class="casio-buttons">
+                            <button class="casio-btn" id="tabataStart">START</button>
+                            <button class="casio-btn" id="tabataStop">STOP</button>
+                            <button class="casio-btn" id="tabataReset">RESET</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMOM Timer -->
+                <div class="timer-container" id="emomTimer">
+                    <div class="motivational-quote" id="emomQuote">
+                        "EVERY MINUTE COUNTS. MAKE IT COUNT!"
+                    </div>
+
+                    <div class="timer-presets">
+                        <button class="preset-btn" data-preset="quick">Quick (5 min)</button>
+                        <button class="preset-btn" data-preset="standard">Standard (10 min)</button>
+                        <button class="preset-btn" data-preset="long">Long (20 min)</button>
+                    </div>
+
+                    <div class="casio-watch">
+                        <div class="progress-circle" id="emomProgress">
+                            <svg width="200" height="200">
+                                <circle cx="100" cy="100" r="90" class="progress-bg"></circle>
+                                <circle cx="100" cy="100" r="90" class="progress-bar" id="emomProgressBar"></circle>
+                            </svg>
+                            <div class="progress-time" id="emomProgressTime">01:00</div>
+                        </div>
+
+                        <div class="casio-screen">
+                            <div class="casio-label">EMOM TIMER</div>
+                            <div class="emom-status" id="emomStatus">READY</div>
+                            <div class="casio-display emom-display" id="emomDisplay">01:00</div>
+                            <div class="emom-round">MINUTE <span id="emomMinute">1</span> / <span id="emomMinuteTotal">10</span></div>
+                        </div>
+
+                        <div class="emom-config">
+                            <div class="config-group">
+                                <label>Minutes</label>
+                                <input type="number" id="emomMinutes" value="10" min="1" max="60" class="casio-input">
+                            </div>
+                        </div>
+
+                        <div class="casio-buttons">
+                            <button class="casio-btn" id="emomStart">START</button>
+                            <button class="casio-btn" id="emomStop">STOP</button>
+                            <button class="casio-btn" id="emomReset">RESET</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AMRAP Timer -->
+                <div class="timer-container" id="amrapTimer">
+                    <div class="motivational-quote" id="amrapQuote">
+                        "AS MANY REPS AS POSSIBLE. NO EXCUSES!"
+                    </div>
+
+                    <div class="timer-presets">
+                        <button class="preset-btn" data-preset="short">7 Minutes</button>
+                        <button class="preset-btn" data-preset="medium">12 Minutes</button>
+                        <button class="preset-btn" data-preset="long">20 Minutes</button>
+                    </div>
+
+                    <div class="casio-watch">
+                        <div class="progress-circle" id="amrapProgress">
+                            <svg width="200" height="200">
+                                <circle cx="100" cy="100" r="90" class="progress-bg"></circle>
+                                <circle cx="100" cy="100" r="90" class="progress-bar progress-reverse" id="amrapProgressBar"></circle>
+                            </svg>
+                            <div class="progress-time" id="amrapProgressTime">12:00</div>
+                        </div>
+
+                        <div class="casio-screen">
+                            <div class="casio-label">AMRAP TIMER</div>
+                            <div class="amrap-status" id="amrapStatus">READY</div>
+                            <div class="casio-display amrap-display" id="amrapDisplay">12:00</div>
+                            <div class="amrap-info">TIME REMAINING</div>
+                        </div>
+
+                        <div class="amrap-config">
+                            <div class="config-group">
+                                <label>Duration (minutes)</label>
+                                <input type="number" id="amrapMinutes" value="12" min="1" max="60" class="casio-input">
+                            </div>
+                        </div>
+
+                        <div class="casio-buttons">
+                            <button class="casio-btn" id="amrapStart">START</button>
+                            <button class="casio-btn" id="amrapStop">STOP</button>
+                            <button class="casio-btn" id="amrapReset">RESET</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- For Time Timer -->
+                <div class="timer-container" id="fortimeTimer">
+                    <div class="motivational-quote" id="fortimeQuote">
+                        "FASTER! PUSH YOUR LIMITS!"
+                    </div>
+
+                    <div class="casio-watch">
+                        <div class="casio-screen">
+                            <div class="casio-label">FOR TIME</div>
+                            <div class="fortime-status" id="fortimeStatus">READY</div>
+                            <div class="casio-display fortime-display" id="fortimeDisplay">00:00:00</div>
+                            <div class="fortime-millis" id="fortimeMillis">.00</div>
+                            <div class="fortime-info">ELAPSED TIME</div>
+                        </div>
+
+                        <div class="casio-buttons">
+                            <button class="casio-btn" id="fortimeStart">START</button>
+                            <button class="casio-btn" id="fortimeStop">STOP</button>
+                            <button class="casio-btn" id="fortimeFinish">FINISH</button>
+                            <button class="casio-btn" id="fortimeReset">RESET</button>
+                        </div>
+
+                        <div class="fortime-result" id="fortimeResult"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>WOD Archive - 1,813 workouts from <a href="https://invictusfitness.com" target="_blank" rel="noopener">Invictus Fitness</a></p>
+            <p class="footer-note">Data from January 2015 to April 2019</p>
+        </div>
+    </footer>
+
+    <!-- Workout Detail Modal -->
+    <div class="modal" id="workoutModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Workout Details</h2>
+                <button class="btn-close" id="closeModal" aria-label="Close modal">×</button>
+            </div>
+
+            <div class="modal-body" id="modalBody">
+                <!-- Workout details will be inserted here -->
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-secondary" id="modalPrint">
+                    <span class="icon">🖨</span> Print
+                </button>
+                <button class="btn-secondary" id="modalShare">
+                    <span class="icon">🔗</span> Copy Link
+                </button>
+                <button class="btn-primary" id="modalFavorite">
+                    <span class="icon">⭐</span> Favorite
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

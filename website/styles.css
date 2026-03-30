@@ -1,0 +1,1862 @@
+/* ============================================
+   CSS Variables - Gemini CLI Retro Theme
+   ============================================ */
+
+:root {
+    /* Gemini CLI Colors - Cyan to Pink Gradient */
+    --color-cyan: #5FB3F5;
+    --color-blue: #7B9EE8;
+    --color-purple: #9B7FDB;
+    --color-magenta: #B665CE;
+    --color-pink: #E75AB3;
+    --color-hot-pink: #ff5f87;
+
+    --color-primary: #E75AB3;
+    --color-primary-dark: #B665CE;
+    --color-secondary: #5FB3F5;
+    --color-secondary-dark: #7B9EE8;
+    --color-accent: #9B7FDB;
+
+    --color-bg: #1e1e2e;
+    --color-bg-secondary: #252535;
+    --color-bg-tertiary: #2d2d3d;
+    --color-surface: #252535;
+    --color-border: #E75AB3;
+
+    --color-text: #E75AB3;
+    --color-text-secondary: #B665CE;
+    --color-text-muted: #7B9EE8;
+
+    --color-athlete: #5FB3F5;
+    --color-masters: #9B7FDB;
+    --color-weightlifting: #E75AB3;
+
+    --color-success: #5FB3F5;
+    --color-danger: #ff5f87;
+    --color-warning: #E75AB3;
+
+    /* Retro Shadows - Blocky pixelated look */
+    --shadow-sm: 3px 3px 0 rgba(231, 90, 179, 0.3);
+    --shadow-md: 4px 4px 0 rgba(231, 90, 179, 0.4);
+    --shadow-lg: 6px 6px 0 rgba(231, 90, 179, 0.5);
+    --shadow-xl: 8px 8px 0 rgba(231, 90, 179, 0.6);
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-xxl: 3rem;
+
+    /* Border Radius - Removed for blocky retro look */
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+
+    /* Transitions */
+    --transition-fast: 50ms linear;
+    --transition-normal: 100ms linear;
+    --transition-slow: 150ms linear;
+}
+
+body.dark-mode {
+    /* Cyan Terminal Mode - Alternative cyan theme */
+    --color-bg: #0a0a15;
+    --color-bg-secondary: #12121f;
+    --color-bg-tertiary: #1a1a28;
+    --color-surface: #12121f;
+    --color-border: #5FB3F5;
+
+    --color-text: #5FB3F5;
+    --color-text-secondary: #7B9EE8;
+    --color-text-muted: #9B7FDB;
+
+    --color-primary: #5FB3F5;
+    --color-primary-dark: #7B9EE8;
+
+    --shadow-sm: 3px 3px 0 rgba(95, 179, 245, 0.3);
+    --shadow-md: 4px 4px 0 rgba(95, 179, 245, 0.4);
+    --shadow-lg: 6px 6px 0 rgba(95, 179, 245, 0.5);
+    --shadow-xl: 8px 8px 0 rgba(95, 179, 245, 0.6);
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', 'Courier', monospace;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-bg);
+    transition: background-color var(--transition-normal), color var(--transition-normal);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    /* CRT Screen Effect */
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.08),
+        rgba(0, 0, 0, 0.08) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 9999;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.2) 100%);
+    pointer-events: none;
+    z-index: 9998;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-md);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+/* ============================================
+   Header
+   ============================================ */
+
+.header {
+    background: var(--color-bg-secondary);
+    color: var(--color-primary);
+    padding: var(--spacing-lg) 0;
+    border-bottom: 4px solid var(--color-primary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 0 var(--color-primary);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+    background: linear-gradient(90deg,
+        var(--color-cyan) 0%,
+        var(--color-blue) 25%,
+        var(--color-purple) 50%,
+        var(--color-magenta) 75%,
+        var(--color-pink) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 3px;
+    animation: gradientShift 3s ease infinite;
+    filter: drop-shadow(3px 3px 0 rgba(231, 90, 179, 0.5));
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.7; }
+}
+
+.header-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.header-stats {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+    font-size: 0.95rem;
+    color: var(--color-cyan);
+}
+
+.stat strong {
+    font-weight: 700;
+    font-size: 1.1rem;
+    background: linear-gradient(90deg, var(--color-cyan), var(--color-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-divider {
+    opacity: 0.5;
+    color: var(--color-purple);
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all var(--transition-fast);
+}
+
+.btn-primary {
+    background: var(--color-bg);
+    color: var(--color-primary);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: 3px solid var(--color-primary);
+    font-weight: 700;
+    box-shadow: 4px 4px 0 var(--color-primary), 0 0 20px rgba(231, 90, 179, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    position: relative;
+}
+
+.btn-primary:hover {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    box-shadow: 6px 6px 0 var(--color-primary-dark), 0 0 30px rgba(231, 90, 179, 0.6);
+    transform: translate(-2px, -2px);
+}
+
+.btn-primary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--color-primary), 0 0 15px rgba(231, 90, 179, 0.5);
+}
+
+.btn-secondary {
+    background: var(--color-bg);
+    color: var(--color-text);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-weight: 700;
+    border: 3px solid var(--color-text);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    box-shadow: 3px 3px 0 var(--color-text);
+}
+
+.btn-secondary:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--color-text-secondary);
+}
+
+.btn-icon {
+    background: var(--color-bg);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    padding: var(--spacing-sm);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.btn-icon:hover {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    box-shadow: 2px 2px 0 var(--color-primary-dark);
+}
+
+.btn-clear {
+    background: none;
+    color: var(--color-text-secondary);
+    padding: var(--spacing-sm);
+    font-size: 1.5rem;
+    line-height: 1;
+    display: none;
+}
+
+.btn-clear:hover {
+    color: var(--color-text);
+}
+
+.btn-close {
+    background: none;
+    color: var(--color-text-secondary);
+    font-size: 2rem;
+    line-height: 1;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-close:hover {
+    color: var(--color-text);
+}
+
+.icon {
+    display: inline-block;
+    font-style: normal;
+}
+
+/* ============================================
+   Hero Section
+   ============================================ */
+
+.hero {
+    background: var(--color-bg-secondary);
+    padding: var(--spacing-xxl) 0;
+    border-bottom: 3px solid var(--color-primary);
+}
+
+.hero-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.hero h2 {
+    margin: 0;
+    color: var(--color-text);
+}
+
+.program-filters {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+.program-pill {
+    background: var(--color-bg);
+    color: var(--color-text);
+    border: 2px solid var(--color-text);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.program-pill:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+.program-pill.active {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-color: var(--color-primary);
+    box-shadow: 3px 3px 0 var(--color-primary-dark);
+}
+
+/* ============================================
+   Workout Cards
+   ============================================ */
+
+.workout-card-large {
+    background: var(--color-surface);
+    padding: var(--spacing-xl);
+    border: 4px solid var(--color-primary);
+    box-shadow: 6px 6px 0 var(--color-primary);
+    min-height: 300px;
+}
+
+.workout-card {
+    background: var(--color-surface);
+    padding: var(--spacing-lg);
+    border: 3px solid var(--color-border);
+    box-shadow: 4px 4px 0 var(--color-border);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.workout-card:hover {
+    box-shadow: 6px 6px 0 var(--color-border);
+    transform: translate(-2px, -2px);
+    background: var(--color-bg-tertiary);
+}
+
+.workout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-md);
+}
+
+.workout-date {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-text);
+}
+
+.workout-program {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.workout-program.athlete_program {
+    background: var(--color-bg);
+    color: var(--color-athlete);
+    border: 2px solid var(--color-athlete);
+    box-shadow: 0 0 10px rgba(95, 179, 245, 0.3);
+}
+
+.workout-program.masters {
+    background: var(--color-bg);
+    color: var(--color-masters);
+    border: 2px solid var(--color-masters);
+    box-shadow: 0 0 10px rgba(155, 127, 219, 0.3);
+}
+
+.workout-program.athlete_weightlifting {
+    background: var(--color-bg);
+    color: var(--color-weightlifting);
+    border: 2px solid var(--color-weightlifting);
+    box-shadow: 0 0 10px rgba(231, 90, 179, 0.3);
+}
+
+.workout-content {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    max-height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.workout-content::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(transparent, var(--color-surface));
+}
+
+.workout-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+}
+
+.favorite-btn {
+    background: none;
+    color: var(--color-text-muted);
+    font-size: 1.25rem;
+    padding: var(--spacing-xs);
+    line-height: 1;
+}
+
+.favorite-btn:hover {
+    color: var(--color-warning);
+    transform: scale(1.2);
+}
+
+.favorite-btn.active {
+    color: var(--color-warning);
+}
+
+/* ============================================
+   Skeleton Loading
+   ============================================ */
+
+.workout-skeleton {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-line {
+    background: var(--color-bg-tertiary);
+    height: 20px;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.skeleton-line.short {
+    width: 60%;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ============================================
+   Main Content
+   ============================================ */
+
+.main {
+    padding: var(--spacing-xxl) 0;
+    min-height: 60vh;
+}
+
+/* ============================================
+   Tabs
+   ============================================ */
+
+.tabs {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+    border-bottom: 2px solid var(--color-border);
+    overflow-x: auto;
+}
+
+.tab {
+    background: var(--color-bg);
+    color: var(--color-text);
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-weight: 700;
+    border: 2px solid var(--color-text);
+    border-bottom: none;
+    margin-bottom: -2px;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    white-space: nowrap;
+}
+
+.tab:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+.tab.active {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-color: var(--color-primary);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn var(--transition-normal);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   Filters
+   ============================================ */
+
+.filters {
+    display: flex;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.filter-group label {
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.select {
+    background: var(--color-bg);
+    color: var(--color-text);
+    border: 2px solid var(--color-text);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: 'Courier New', 'Courier', monospace;
+    font-weight: 700;
+}
+
+.select:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+.select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 3px 3px 0 var(--color-primary);
+}
+
+/* ============================================
+   Search
+   ============================================ */
+
+.search-container {
+    margin-bottom: var(--spacing-xl);
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: var(--color-bg);
+    border: 3px solid var(--color-primary);
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+    transition: all var(--transition-fast);
+    box-shadow: 4px 4px 0 var(--color-primary);
+}
+
+.search-box:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 6px 6px 0 var(--color-primary);
+    transform: translate(-2px, -2px);
+}
+
+.search-input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 1.1rem;
+    color: var(--color-text);
+}
+
+.search-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.quick-filters {
+    margin-top: var(--spacing-md);
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.quick-filter-label {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.quick-filter-btn {
+    background: var(--color-bg);
+    color: var(--color-text);
+    border: 2px solid var(--color-text);
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.quick-filter-btn:hover {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-color: var(--color-primary);
+    box-shadow: 2px 2px 0 var(--color-primary-dark);
+}
+
+/* ============================================
+   Results
+   ============================================ */
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.results-count {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+}
+
+.workout-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.load-more-container {
+    text-align: center;
+}
+
+/* ============================================
+   Empty State
+   ============================================ */
+
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-xxl);
+    color: var(--color-text-secondary);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    color: var(--color-text);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* ============================================
+   Calendar
+   ============================================ */
+
+.calendar-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.calendar-title {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm);
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.calendar-day:hover {
+    background: var(--color-bg-secondary);
+    border-color: var(--color-primary);
+}
+
+.calendar-day.has-workout {
+    font-weight: 600;
+}
+
+.calendar-day.empty {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.calendar-day.empty:hover {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+.calendar-day-number {
+    font-size: 1rem;
+    color: var(--color-text);
+}
+
+.calendar-day-dots {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+}
+
+.calendar-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.calendar-dot.athlete {
+    background: var(--color-athlete);
+    box-shadow: 0 0 6px var(--color-athlete);
+}
+
+.calendar-dot.masters {
+    background: var(--color-masters);
+    box-shadow: 0 0 6px var(--color-masters);
+}
+
+.calendar-dot.weightlifting {
+    background: var(--color-weightlifting);
+    box-shadow: 0 0 6px var(--color-weightlifting);
+}
+
+.calendar-legend {
+    display: flex;
+    gap: var(--spacing-lg);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.athlete-dot {
+    background: var(--color-athlete);
+    box-shadow: 0 0 8px var(--color-athlete);
+}
+
+.masters-dot {
+    background: var(--color-masters);
+    box-shadow: 0 0 8px var(--color-masters);
+}
+
+.weightlifting-dot {
+    background: var(--color-weightlifting);
+    box-shadow: 0 0 8px var(--color-weightlifting);
+}
+
+/* ============================================
+   Modal
+   ============================================ */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    animation: fadeIn var(--transition-normal);
+}
+
+.modal-content {
+    position: relative;
+    background: var(--color-surface);
+    border: 4px solid var(--color-primary);
+    box-shadow: 8px 8px 0 var(--color-primary);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: slideUp var(--transition-slow);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-xl);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.modal-body {
+    padding: var(--spacing-xl);
+    overflow-y: auto;
+    flex: 1;
+}
+
+.modal-footer {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+    border-top: 1px solid var(--color-border);
+    justify-content: flex-end;
+}
+
+.workout-detail-header {
+    margin-bottom: var(--spacing-lg);
+}
+
+.workout-detail-meta {
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.workout-detail-content {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+    white-space: pre-wrap;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.footer {
+    background: var(--color-bg-secondary);
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+    color: var(--color-text-secondary);
+    border-top: 4px solid var(--color-primary);
+}
+
+.footer a {
+    color: var(--color-primary);
+}
+
+.footer-note {
+    font-size: 0.9rem;
+    margin-top: var(--spacing-sm);
+    opacity: 0.8;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .header-stats {
+        flex-wrap: wrap;
+        font-size: 0.85rem;
+    }
+
+    .hero {
+        padding: var(--spacing-xl) 0;
+    }
+
+    .hero-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .workout-list {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+
+    .select {
+        flex: 1;
+    }
+
+    .calendar-grid {
+        gap: 2px;
+    }
+
+    .calendar-day {
+        font-size: 0.75rem;
+        padding: var(--spacing-xs);
+    }
+
+    .modal-content {
+        max-height: 95vh;
+    }
+
+    .modal-footer {
+        flex-wrap: wrap;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    /* Hide UI elements */
+    .header,
+    .tabs,
+    .filters,
+    .footer,
+    .modal-footer,
+    .modal-overlay,
+    .workout-actions,
+    .btn-primary,
+    .btn-secondary,
+    .btn-close,
+    .favorite-btn,
+    .timer-header-controls,
+    .timer-selector,
+    .casio-buttons {
+        display: none !important;
+    }
+
+    /* Reset body */
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    body::before,
+    body::after {
+        display: none !important;
+    }
+
+    /* Show modal content */
+    .modal {
+        display: block !important;
+        position: static !important;
+        padding: 0 !important;
+    }
+
+    .modal-content {
+        position: static !important;
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        background: white !important;
+        max-height: none !important;
+    }
+
+    .modal-header {
+        border: none !important;
+        padding: 1rem 0 !important;
+    }
+
+    .modal-title {
+        color: black !important;
+        font-size: 1.5rem !important;
+    }
+
+    .modal-body {
+        padding: 1rem 0 !important;
+        overflow: visible !important;
+    }
+
+    /* Workout content styling */
+    .workout-detail-header {
+        margin-bottom: 1rem !important;
+    }
+
+    .workout-detail-meta {
+        color: black !important;
+    }
+
+    .workout-program {
+        background: #f0f0f0 !important;
+        color: black !important;
+        border: 1px solid #333 !important;
+        padding: 0.25rem 0.5rem !important;
+    }
+
+    .workout-detail-content {
+        color: black !important;
+        white-space: pre-wrap !important;
+        font-family: 'Courier New', monospace !important;
+        font-size: 11pt !important;
+        line-height: 1.6 !important;
+    }
+
+    /* Add page breaks for long content */
+    .workout-detail-content {
+        page-break-inside: avoid;
+    }
+
+    /* Link styling */
+    a {
+        color: black !important;
+        text-decoration: underline !important;
+    }
+
+    /* Remove animations and transitions */
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================================
+   CASIO-STYLE TIMERS
+   ============================================ */
+
+.timer-header-controls {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.timer-control-btn {
+    background: var(--color-bg);
+    color: var(--color-cyan);
+    border: 2px solid var(--color-cyan);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    box-shadow: 0 0 15px rgba(95, 179, 245, 0.3);
+}
+
+.timer-control-btn:hover {
+    background: var(--color-cyan);
+    color: var(--color-bg);
+    box-shadow: 0 0 25px rgba(95, 179, 245, 0.5);
+}
+
+.timer-control-btn.active {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 25px rgba(231, 90, 179, 0.5);
+}
+
+.timer-selector {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.timer-mode-btn {
+    background: var(--color-bg);
+    color: var(--color-text);
+    border: 3px solid var(--color-text);
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.timer-mode-btn:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+.timer-mode-btn.active {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 20px rgba(231, 90, 179, 0.5);
+}
+
+.timer-container {
+    display: none;
+}
+
+.timer-container.active {
+    display: block;
+    animation: fadeIn var(--transition-normal);
+}
+
+/* Motivational Quotes */
+.motivational-quote {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    background: linear-gradient(90deg, transparent, var(--color-bg-tertiary), transparent);
+    border-top: 2px solid var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+    text-shadow: 0 0 10px rgba(231, 90, 179, 0.5);
+    letter-spacing: 2px;
+    animation: quotePulse 3s ease-in-out infinite;
+}
+
+@keyframes quotePulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* Timer Presets */
+.timer-presets {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.preset-btn {
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-secondary);
+    border: 2px solid var(--color-text-secondary);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.preset-btn:hover {
+    background: var(--color-purple);
+    color: var(--color-bg);
+    border-color: var(--color-purple);
+    box-shadow: 0 0 15px rgba(155, 127, 219, 0.5);
+}
+
+/* Progress Circle */
+.progress-circle {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto var(--spacing-xl);
+}
+
+.progress-circle svg {
+    transform: rotate(-90deg);
+}
+
+.progress-bg {
+    fill: none;
+    stroke: var(--color-bg-tertiary);
+    stroke-width: 8;
+}
+
+.progress-bar {
+    fill: none;
+    stroke: var(--color-cyan);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 565.48;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear, stroke 0.3s;
+    filter: drop-shadow(0 0 10px var(--color-cyan));
+}
+
+.progress-bar.work {
+    stroke: var(--color-pink);
+    filter: drop-shadow(0 0 15px var(--color-pink));
+}
+
+.progress-bar.rest {
+    stroke: var(--color-cyan);
+    filter: drop-shadow(0 0 15px var(--color-cyan));
+}
+
+.progress-bar.warning {
+    stroke: var(--color-hot-pink);
+    filter: drop-shadow(0 0 20px var(--color-hot-pink));
+    animation: warningPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes warningPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.progress-time {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Courier New', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    text-shadow: 0 0 15px var(--color-primary);
+}
+
+.casio-watch {
+    max-width: 600px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #2a2a3a 0%, #1a1a2a 100%);
+    border: 4px solid var(--color-border);
+    box-shadow:
+        0 0 0 8px var(--color-bg-tertiary),
+        0 0 30px rgba(231, 90, 179, 0.4),
+        inset 0 2px 10px rgba(0, 0, 0, 0.5);
+    padding: var(--spacing-xl);
+}
+
+.casio-screen {
+    background: linear-gradient(180deg, #a8b5a0 0%, #8a9782 100%);
+    border: 3px solid #5a6652;
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    box-shadow:
+        inset 0 2px 10px rgba(0, 0, 0, 0.3),
+        0 2px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.casio-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.03) 2px,
+        rgba(0, 0, 0, 0.03) 4px
+    );
+    pointer-events: none;
+}
+
+.casio-label {
+    font-size: 0.8rem;
+    color: #2d3328;
+    text-align: center;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.casio-display {
+    font-family: 'Courier New', monospace;
+    font-size: 4rem;
+    font-weight: 700;
+    color: #1a1f17;
+    text-align: center;
+    letter-spacing: 8px;
+    text-shadow:
+        0 0 1px rgba(0, 0, 0, 0.3),
+        1px 1px 0 rgba(255, 255, 255, 0.1);
+    line-height: 1;
+    margin-bottom: var(--spacing-sm);
+}
+
+.casio-millis {
+    font-family: 'Courier New', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2d3328;
+    text-align: center;
+    letter-spacing: 4px;
+}
+
+.casio-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.casio-btn {
+    background: linear-gradient(180deg, #4a4a5a 0%, #3a3a4a 100%);
+    color: var(--color-cyan);
+    border: 3px solid var(--color-cyan);
+    padding: var(--spacing-lg);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    box-shadow:
+        0 4px 0 #2a2a3a,
+        0 0 15px rgba(95, 179, 245, 0.3);
+    transition: all 0.1s linear;
+}
+
+.casio-btn:hover {
+    background: linear-gradient(180deg, #5a5a6a 0%, #4a4a5a 100%);
+    box-shadow:
+        0 4px 0 #2a2a3a,
+        0 0 25px rgba(95, 179, 245, 0.5);
+    transform: translateY(-1px);
+}
+
+.casio-btn:active {
+    transform: translateY(2px);
+    box-shadow:
+        0 2px 0 #2a2a3a,
+        0 0 15px rgba(95, 179, 245, 0.3);
+}
+
+.casio-laps {
+    max-height: 200px;
+    overflow-y: auto;
+    background: var(--color-bg-tertiary);
+    border: 2px solid var(--color-border);
+    padding: var(--spacing-md);
+    font-family: 'Courier New', monospace;
+}
+
+.lap-time {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-xs);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+}
+
+/* Tabata specific styles */
+.tabata-status,
+.emom-status {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #2d3328;
+    text-align: center;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 2px;
+}
+
+.tabata-status.work {
+    color: #c41e3a;
+    animation: pulse-work 1s infinite;
+}
+
+.tabata-status.rest {
+    color: #1a5f3a;
+    animation: pulse-rest 1s infinite;
+}
+
+@keyframes pulse-work {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes pulse-rest {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+.tabata-round,
+.emom-round {
+    font-size: 1rem;
+    color: #2d3328;
+    text-align: center;
+    font-weight: 700;
+    margin-top: var(--spacing-sm);
+}
+
+.tabata-display,
+.emom-display {
+    font-size: 5rem;
+}
+
+.tabata-config,
+.emom-config {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.config-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.config-group label {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    font-weight: 700;
+}
+
+.casio-input {
+    background: var(--color-bg);
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
+    padding: var(--spacing-sm);
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    text-align: center;
+}
+
+.casio-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 15px rgba(231, 90, 179, 0.4);
+}
+
+/* EMOM specific styles */
+.emom-status.active {
+    color: #c41e3a;
+    animation: pulse-work 1s infinite;
+}
+
+/* AMRAP specific styles */
+.amrap-status,
+.fortime-status {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #2d3328;
+    text-align: center;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 2px;
+}
+
+.amrap-status.active,
+.fortime-status.active {
+    color: #c41e3a;
+    animation: pulse-work 1s infinite;
+}
+
+.amrap-display,
+.fortime-display {
+    font-size: 5rem;
+}
+
+.amrap-info,
+.fortime-info {
+    font-size: 0.9rem;
+    color: #2d3328;
+    text-align: center;
+    font-weight: 700;
+    margin-top: var(--spacing-sm);
+}
+
+.amrap-config,
+.fortime-config {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.fortime-result {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: var(--color-bg-tertiary);
+    border: 3px solid var(--color-primary);
+    text-align: center;
+    display: none;
+}
+
+.fortime-result.show {
+    display: block;
+    animation: celebration 1s ease-out;
+}
+
+.fortime-result-time {
+    font-family: 'Courier New', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.fortime-result-message {
+    font-size: 1.2rem;
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+@keyframes celebration {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Screen Flash Effect */
+.screen-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 10000;
+    animation: flash 0.3s ease-out;
+}
+
+.screen-flash.work {
+    background: rgba(231, 90, 179, 0.3);
+}
+
+.screen-flash.rest {
+    background: rgba(95, 179, 245, 0.3);
+}
+
+.screen-flash.complete {
+    background: radial-gradient(circle, rgba(231, 90, 179, 0.5), transparent);
+}
+
+@keyframes flash {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Fullscreen Mode */
+body.fullscreen-mode {
+    overflow: hidden;
+}
+
+body.fullscreen-mode .header,
+body.fullscreen-mode .footer,
+body.fullscreen-mode .tabs,
+body.fullscreen-mode .timer-selector {
+    display: none;
+}
+
+body.fullscreen-mode .timer-container.active {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-bg);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-xl);
+}
+
+body.fullscreen-mode .casio-watch {
+    max-width: 100%;
+    width: 800px;
+}
+
+body.fullscreen-mode .casio-display {
+    font-size: 6rem;
+}
+
+body.fullscreen-mode .progress-circle {
+    width: 300px;
+    height: 300px;
+}
+
+body.fullscreen-mode .progress-time {
+    font-size: 4rem;
+}
+
+/* Responsive timer styles */
+@media (max-width: 768px) {
+    .timer-header-controls {
+        flex-wrap: wrap;
+    }
+
+    .timer-selector {
+        flex-direction: column;
+    }
+
+    .timer-mode-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .motivational-quote {
+        font-size: 1rem;
+        padding: var(--spacing-md);
+    }
+
+    .progress-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    .progress-time {
+        font-size: 2rem;
+    }
+
+    .casio-display {
+        font-size: 3rem;
+        letter-spacing: 4px;
+    }
+
+    .tabata-display,
+    .emom-display,
+    .amrap-display,
+    .fortime-display {
+        font-size: 3.5rem;
+    }
+
+    .casio-millis,
+    .fortime-millis {
+        font-size: 1.5rem;
+    }
+
+    .casio-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tabata-config,
+    .emom-config,
+    .amrap-config {
+        grid-template-columns: 1fr;
+    }
+
+    .timer-presets {
+        flex-direction: column;
+    }
+
+    .preset-btn {
+        width: 100%;
+    }
+
+    body.fullscreen-mode .casio-display {
+        font-size: 4rem;
+    }
+
+    body.fullscreen-mode .progress-circle {
+        width: 200px;
+        height: 200px;
+    }
+
+    body.fullscreen-mode .progress-time {
+        font-size: 3rem;
+    }
+}
+
+/* ============================================
+   Utilities
+   ============================================ */
+
+.text-center {
+    text-align: center;
+}
+
+.mt-1 { margin-top: var(--spacing-sm); }
+.mt-2 { margin-top: var(--spacing-md); }
+.mt-3 { margin-top: var(--spacing-lg); }
+
+.mb-1 { margin-bottom: var(--spacing-sm); }
+.mb-2 { margin-bottom: var(--spacing-md); }
+.mb-3 { margin-bottom: var(--spacing-lg); }

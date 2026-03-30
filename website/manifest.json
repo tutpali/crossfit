@@ -1,0 +1,38 @@
+{
+  "name": "WOD Archive - CrossFit Workout Tracker",
+  "short_name": "WOD Archive",
+  "description": "1,813 CrossFit workouts (2015-2019) with retro 8-bit timers in classic Atari style",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e27",
+  "theme_color": "#00ff00",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "fitness", "sports", "entertainment"],
+  "screenshots": [
+    {
+      "src": "screenshots/home.png",
+      "sizes": "1080x2340",
+      "type": "image/png"
+    }
+  ]
+}
